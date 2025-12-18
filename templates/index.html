@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 id="main-heading">House Price Prediction</h1>
+
+<form onsubmit="onButtonPress(event)">
+    <label>Area:</label>
+    <input type="number" id="area" required><br><br>
+
+    <label>Bedroom:</label>
+    <input type="number" id="bedrooms" required><br><br>
+
+    <label>Age:</label>
+    <input type="number" id="age" required><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<h1>Predicted Price</h1>
+<h3 id="predicted_price">----</h3>
+
+<script>
+async function onButtonPress(event) {
+    event.preventDefault();
+
+    const area = document.getElementById("area").value;
+    const bedrooms = document.getElementById("bedrooms").value;
+    const age = document.getElementById("age").value;
+
+    const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ area, bedrooms, age })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("predicted_price").innerText =
+        "₹ " + data.predicted_value.toFixed(2);
+}
+</script>
+
+</body>
+</html>
+

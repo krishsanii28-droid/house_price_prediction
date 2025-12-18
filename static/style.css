@@ -1,0 +1,58 @@
+body {
+    background-color: rgb(251, 240, 205);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: rgb(123, 13, 13);
+    font-size: 42px;
+    text-align: center;
+}
+
+form {
+    background-color: rgb(253, 189, 130);
+    width: 420px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: rgb(45, 12, 117);
+    color: white;
+    width: 100%;
+    border-radius: 6px;
+    padding: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(65, 32, 150);
+}
+
+#predicted_price {
+    text-align: center;
+    font-size: 26px;
+    color: rgb(45, 117, 45);
+    margin-top: 15px;
+    font-weight: bold;
+}
